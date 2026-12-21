@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentinel AI - Security Command Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <svg class="brand-logo" viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <circle cx="12" cy="11" r="2.5"></circle>
+        </svg>
+        <span class="brand-text">Sentinel <span class="accent-text">AI</span></span>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="overview">
+          <span class="nav-icon">📊</span> Overview Command
+        </button>
+        <button class="nav-item" data-tab="history">
+          <span class="nav-icon">📜</span> Scan History
+        </button>
+        <button class="nav-item" data-tab="chatbot">
+          <span class="nav-icon">🧠</span> AI Security Assistant
+        </button>
+        <button class="nav-item" data-tab="threat-intel">
+          <span class="nav-icon">🛡️</span> Threat Intelligence
+        </button>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="system-status">
+          <span class="status-dot green"></span>
+          <span id="backend-status-text">Server AI Active</span>
+        </div>
+        <div class="ver-label">v2.0.0</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-panel">
+      <!-- Top Action Bar -->
+      <header class="top-bar">
+        <div class="target-site-banner">
+          <div class="target-title-group">
+            <span class="banner-sub">ACTIVE TARGET SCAN</span>
+            <h1 id="active-domain" class="target-domain">loading-domain.com</h1>
+          </div>
+          <button id="refresh-scan-action" class="btn-refresh" title="Re-scan webpage">
+            <span>Re-analyze Target</span> 🔄
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Pages -->
+      <div class="content-container">
+        <!-- PAGE 1: OVERVIEW -->
+        <section id="page-overview" class="dashboard-page active">
+          <!-- Trust Score categories grid -->
+          <div class="categories-grid">
+            <!-- Category 1: URL Safety -->
+            <div class="category-card" id="card-url">
+              <span class="cat-title">URL Safety</span>
+              <div class="circle-progress">
+                <svg viewBox="0 0 36 36"><path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/><path class="ring-fill" id="ring-url" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/></svg>
+                <div class="circle-val" id="score-url">0</div>
+              </div>
+            </div>
+            <!-- Category 2: SSL Security -->
+            <div class="category-card" id="card-ssl">
+              <span class="cat-title">SSL Security</span>
+              <div class="circle-progress">
+                <svg viewBox="0 0 36 36"><path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/><path class="ring-fill" id="ring-ssl" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/></svg>
+                <div class="circle-val" id="score-ssl">0</div>
+              </div>
+            </div>
+            <!-- Category 3: Domain Reputation -->
+            <div class="category-card" id="card-reputation">
+              <span class="cat-title">Domain Reputation</span>
+              <div class="circle-progress">
+                <svg viewBox="0 0 36 36"><path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/><path class="ring-fill" id="ring-reputation" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/></svg>
+                <div class="circle-val" id="score-reputation">0</div>
+              </div>
+            </div>
+            <!-- Category 4: Website Behavior -->
+            <div class="category-card" id="card-behavior">
+              <span class="cat-title">Website Behavior</span>
+              <div class="circle-progress">
+                <svg viewBox="0 0 36 36"><path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/><path class="ring-fill" id="ring-behavior" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/></svg>
+                <div class="circle-val" id="score-behavior">0</div>
+              </div>
+            </div>
+            <!-- Category 5: Content Safety -->
+            <div class="category-card" id="card-content">
+              <span class="cat-title">Content Safety</span>
+              <div class="circle-progress">
+                <svg viewBox="0 0 36 36"><path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/><path class="ring-fill" id="ring-content" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/></svg>
+                <div class="circle-val" id="score-content">0</div>
+              </div>
+            </div>
+            <!-- Category 6: Privacy Score -->
+            <div class="category-card" id="card-privacy">
+              <span class="cat-title">Privacy Score</span>
+              <div class="circle-progress">
+                <svg viewBox="0 0 36 36"><path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/><path class="ring-fill" id="ring-privacy" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/></svg>
+                <div class="circle-val" id="score-privacy">0</div>
+              </div>
+            </div>
+            <!-- Category 7: Brand Authenticity -->
+            <div class="category-card" id="card-brand">
+              <span class="cat-title">Brand Authenticity</span>
+              <div class="circle-progress">
+                <svg viewBox="0 0 36 36"><path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/><path class="ring-fill" id="ring-brand" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/></svg>
+                <div class="circle-val" id="score-brand">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Columns Layout -->
+          <div class="grid-split">
+            <!-- Left: XAI Threat Explanations -->
+            <div class="panel-card">
+              <div class="panel-header">
+                <h2>Explainable AI Score Attribution (SHAP)</h2>
+              </div>
+              <div class="factors-scroll" id="xai-factors-box">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+
+            <!-- Right Panel (Interactive timeline and details) -->
+            <div class="panel-card">
+              <div class="panel-header tab-header">
+                <button class="panel-tab active" data-subtab="timeline">Risk Timeline</button>
+                <button class="panel-tab" data-subtab="tech-details">Technical Details</button>
+              </div>
+              
+              <!-- Subtab 1: Interactive Timeline -->
+              <div class="subtab-content active" id="sub-timeline">
+                <div class="timeline-trail" id="risk-timeline-box">
+                  <!-- Loaded dynamically -->
+                </div>
+              </div>
+              
+              <!-- Subtab 2: Tech Details -->
+              <div class="subtab-content" id="sub-tech-details">
+                <div class="details-metadata" id="technical-details-box">
+                  <!-- Loaded dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 2: SCAN HISTORY -->
+        <section id="page-history" class="dashboard-page">
+          <div class="panel-card wide-card">
+            <div class="panel-header">
+              <h2>Historical Scanning Logs Database</h2>
+            </div>
+            <div class="history-table-wrapper">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Hostname</th>
+                    <th>Target URL</th>
+                    <th>Trust Score</th>
+                    <th>Threat Level</th>
+                  </tr>
+                </thead>
+                <tbody id="history-rows">
+                  <!-- Loaded dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 3: AI SECURITY ASSISTANT -->
+        <section id="page-chatbot" class="dashboard-page">
+          <div class="panel-card chat-panel-card">
+            <div class="panel-header">
+              <h2>Sentinel Conversational AI Security Assistant</h2>
+            </div>
+            
+            <div class="chat-container">
+              <div class="chat-messages" id="chat-messages-box">
+                <div class="chat-bubble assistant">
+                  Hello! I am your Sentinel AI security companion. Ask me why this website was flagged, how phishing works, or what steps to take to secure your browser.
+                </div>
+              </div>
+              <div class="chat-input-area">
+                <input type="text" id="chat-user-input" placeholder="Ask Sentinel AI a security question...">
+                <button id="chat-send-btn">Send ➡️</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 4: THREAT INTELLIGENCE -->
+        <section id="page-threat-intel" class="dashboard-page">
+          <div class="panel-card wide-card">
+            <div class="panel-header">
+              <h2>Active Threat Intelligence Feed (Mock IOCs)</h2>
+            </div>
+            <div class="threat-intel-box">
+              <p class="intel-intro">
+                Below are the active Indicator of Compromise (IOC) records currently loaded in the Sentinel local database:
+              </p>
+              <div class="history-table-wrapper">
+                <table class="history-table">
+                  <thead>
+                    <tr>
+                      <th>Indicator</th>
+                      <th>Type</th>
+                      <th>Class</th>
+                      <th>Intelligence Source</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>paypal-security-login-update.tk</td>
+                      <td>domain</td>
+                      <td>phishing</td>
+                      <td>OpenPhish</td>
+                    </tr>
+                    <tr>
+                      <td>chase-bank-verify-account.net</td>
+                      <td>domain</td>
+                      <td>phishing</td>
+                      <td>PhishTank</td>
+                    </tr>
+                    <tr>
+                      <td>netflix-billing-fraud.cc</td>
+                      <td>domain</td>
+                      <td>scam</td>
+                      <td>AbuseCH</td>
+                    </tr>
+                    <tr>
+                      <td>198.51.100.42</td>
+                      <td>ip</td>
+                      <td>malware</td>
+                      <td>FeodoTracker</td>
+                    </tr>
+                    <tr>
+                      <td>203.0.113.111</td>
+                      <td>ip</td>
+                      <td>scam</td>
+                      <td>ThreatCrowd</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="dashboard.js"></script>
+</body>
+</html>

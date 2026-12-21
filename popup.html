@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentinel AI - Cyber Trust Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-area">
+        <svg class="shield-logo" viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <circle cx="12" cy="11" r="2.5" class="shield-core"></circle>
+        </svg>
+        <span class="logo-text">Sentinel <span class="logo-accent">AI</span></span>
+      </div>
+      <div class="action-icons">
+        <button id="open-dashboard-btn" title="Open Security Dashboard">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </button>
+        <button id="rescan-btn" title="Re-scan tab">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Screen -->
+    <main class="main-content">
+      <!-- Site Details Card -->
+      <div class="site-info-card">
+        <div class="site-details">
+          <h2 id="site-name" class="site-name">Scanning...</h2>
+          <p id="site-url" class="site-url">Waiting for page analysis...</p>
+        </div>
+        <div class="protocol-badge" id="protocol-badge">
+          <span id="protocol-text">HTTP</span>
+        </div>
+      </div>
+
+      <!-- Trust Score Gauge -->
+      <div class="score-card">
+        <div class="score-circle-container">
+          <svg class="score-svg" viewBox="0 0 100 100">
+            <circle class="score-bg" cx="50" cy="50" r="40"></circle>
+            <circle class="score-fill" cx="50" cy="50" r="40" id="score-ring"></circle>
+          </svg>
+          <div class="score-text-container">
+            <span class="score-num" id="score-num">--</span>
+            <span class="score-max">/100</span>
+          </div>
+        </div>
+        <div class="status-indicator">
+          <span class="status-label">SECURITY RATING</span>
+          <span class="status-val" id="status-val">Analyzing</span>
+          <span class="intent-val" id="intent-val">Intent: Scanning...</span>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Preview -->
+      <div class="category-bars">
+        <h3 class="group-title">Trust Score Breakdown</h3>
+        <div class="bar-item">
+          <span class="bar-label">URL Safety</span>
+          <div class="progress-track"><div class="progress-fill" id="bar-url" style="width: 0%"></div></div>
+        </div>
+        <div class="bar-item">
+          <span class="bar-label">SSL Encryption</span>
+          <div class="progress-track"><div class="progress-fill" id="bar-ssl" style="width: 0%"></div></div>
+        </div>
+        <div class="bar-item">
+          <span class="bar-label">Behavior Safety</span>
+          <div class="progress-track"><div class="progress-fill" id="bar-behavior" style="width: 0%"></div></div>
+        </div>
+        <div class="bar-item">
+          <span class="bar-label">Brand Authenticity</span>
+          <div class="progress-track"><div class="progress-fill" id="bar-brand" style="width: 0%"></div></div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions-group">
+        <button class="primary-action-btn" id="launch-dashboard-action">
+          <span>Launch Platform Dashboard</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-status">
+        <span class="pulse-dot"></span>
+        <span id="backend-status">Connecting AI Engine</span>
+      </div>
+      <div class="footer-version">v2.0.0</div>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
